@@ -1,0 +1,57 @@
+# Background
+color=060606
+scaling=solid_color
+
+# Behavior
+ignore-empty-password
+show-failed-attempts
+indicator-caps-lock
+indicator-idle-visible
+
+# Typography
+font=monospace
+font-size=24
+
+# Indicator
+indicator-radius=64
+indicator-thickness=4
+
+# Inside — surfaces
+inside-color=1c1c1c
+inside-clear-color=1c1c1c
+inside-caps-lock-color=1c1c1c
+inside-ver-color=1c1c1c
+inside-wrong-color=40000a
+
+# Ring — semantic accents
+ring-color=404040
+ring-clear-color=c4a8d6
+ring-caps-lock-color=e19067
+ring-ver-color=75a1c7
+ring-wrong-color=e08585
+
+# Text
+text-color=e4e4e8
+text-clear-color=c4a8d6
+text-caps-lock-color=e19067
+text-ver-color=75a1c7
+text-wrong-color=e08585
+
+# Input feedback
+key-hl-color=9eb38e
+bs-hl-color=c2916a
+caps-lock-key-hl-color=e19067
+caps-lock-bs-hl-color=c2916a
+
+# Lines — transparent
+line-color=00000000
+line-clear-color=00000000
+line-caps-lock-color=00000000
+line-ver-color=00000000
+line-wrong-color=00000000
+separator-color=00000000
+
+# Keyboard layout
+layout-bg-color=1c1c1c
+layout-border-color=404040
+layout-text-color=a8a8a8

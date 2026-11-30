@@ -1,0 +1,1 @@
+-- nvim-bqf is configured by its runtime plugin.

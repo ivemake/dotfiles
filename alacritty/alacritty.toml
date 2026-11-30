@@ -1,0 +1,5 @@
+[general]
+import = ["themes/luna.toml"]
+
+[window]
+decorations = "None"
