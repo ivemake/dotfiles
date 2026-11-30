@@ -8,7 +8,7 @@ $env.config = {
     gs: 'git status',
     gl: 'git log',
     ga: 'git add .',
-    gco: 'git commit -m',
+    gco: 'git commit -m "',
     gch: 'git checkout',
     l: 'ls -a',
     ll: 'ls -al',
