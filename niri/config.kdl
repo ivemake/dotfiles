@@ -83,7 +83,7 @@ binds {
     Mod+Shift+Slash { show-hotkey-overlay; }
 
     Mod+T        hotkey-overlay-title="Open a Terminal" { spawn "alacritty"; }
-    Mod+Space    hotkey-overlay-title="Run an Application" { spawn "rofi" "-show" "drun"; }
+    Mod+Space    hotkey-overlay-title="Run an Application" { spawn "rofi" "-show" "drun" "-display-drun" "Run"; }
     XF86Launch1  { spawn "nex-shell" "menu"; }
     XF86PowerOff repeat=false allow-inhibiting=false { spawn "nex-shell" "menu" "power"; }
 
