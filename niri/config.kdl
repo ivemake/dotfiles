@@ -17,16 +17,6 @@ input {
     }
 }
 
-output "eDP-1" {
-    focus-at-startup
-    scale 1.75
-    transform "normal"
-}
-
-output "HDMI-A-1" {
-    mode "1366x768@59.790"
-}
-
 layout {
     gaps 0
     center-focused-column "never"
@@ -55,8 +45,9 @@ layout {
     }
 }
 
-overview {
-    backdrop-color "#1c1c1c"
+layer-rule {
+    match namespace="^wallpaper$"
+    place-within-backdrop true
 }
 
 hotkey-overlay {
@@ -224,10 +215,8 @@ cursor {
     xcursor-theme "WhiteSur-cursors"
 }
 
-debug {
-    render-drm-device "/dev/dri/by-path/pci-0000:66:00.0-render"
-    ignore-drm-device "/dev/dri/by-path/pci-0000:65:00.0-render"
-}
-
 spawn-at-startup "swayidle" "-w"
 spawn-at-startup "nex-shell"
+spawn-sh-at-startup "exec swaybg -m fill --color 333333 -i ~/.config/niri/wallpaper"
+
+include optional=true "local.kdl"
