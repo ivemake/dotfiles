@@ -1,10 +1,6 @@
 local opt = vim.opt
 
-vim.api.nvim_exec('language en_US.UTF-8', true)
-
 -- Basic settings
-opt.encoding = 'utf-8'
-opt.mouse = 'a'
 opt.number = true
 opt.relativenumber = true
 opt.scrolloff = 7
@@ -15,6 +11,7 @@ opt.showmode = false
 opt.cmdheight = 0
 opt.laststatus = 3
 vim.g.mapleader = ' '
+opt.titlestring = '%t - %{expand("%:p:h:t")}'
 
 -- Splits
 opt.splitright = true

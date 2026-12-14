@@ -1,3 +1,7 @@
+function close_buffer (...)
+  require('snacks').bufdelete(...)
+end
+
 local keymap = vim.keymap.set
 
 keymap('n', '<Space>', '<Nop>')
@@ -13,9 +17,6 @@ keymap('n', '<C-k>', '<C-w>k')
 keymap('n', '<C-l>', '<C-w>l')
 
 keymap('n', '<Esc>', '<cmd>noh<cr>')
-
--- Nvim-Tree
-keymap('n', '<leader>e', '<cmd>NvimTreeToggle<cr>', { desc = 'Toggle file tree' })
 
 -- Buffers
 keymap('n', '<Tab>', '<cmd>bnext<cr>', { desc = 'Next buffer' })

@@ -1,6 +1,4 @@
 require('core.options')
-require('core.functions')
 require('core.keymaps')
 require('core.pack')
-require('core.title')
 require('core.autocmd')

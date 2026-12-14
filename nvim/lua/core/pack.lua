@@ -1,6 +1,5 @@
 -- Disable built-in plugins that are not used by this configuration.
 vim.g.loaded_gzip = 1
-vim.g.loaded_matchit = 1
 vim.g.loaded_netrw = 1
 vim.g.loaded_netrwPlugin = 1
 vim.g.loaded_remote_plugins = 1
@@ -8,18 +7,18 @@ vim.g.loaded_tarPlugin = 1
 vim.g.loaded_tutor_mode_plugin = 1
 vim.g.loaded_zipPlugin = 1
 
--- Keep Treesitter parsers in sync whenever the plugin is installed or updated.
+-- Update installed parsers when nvim-treesitter is updated.
 vim.api.nvim_create_autocmd('PackChanged', {
   callback = function(event)
     local name, kind = event.data.spec.name, event.data.kind
-    if name ~= 'nvim-treesitter' or (kind ~= 'install' and kind ~= 'update') then
+    if name ~= 'nvim-treesitter' or kind ~= 'update' then
       return
     end
 
     if not event.data.active then
       vim.cmd.packadd('nvim-treesitter')
     end
-    require('nvim-treesitter.install').update({ with_sync = true })
+    require('nvim-treesitter').update()
   end,
 })
 
@@ -30,7 +29,6 @@ end
 vim.pack.add({
   { src = gh('saghen/blink.cmp'), version = vim.version.range('1.*') },
   gh('rafamadriz/friendly-snippets'),
-  gh('andymass/vim-matchup'),
   gh('lewis6991/gitsigns.nvim'),
   gh('neovim/nvim-lspconfig'),
   gh('stevearc/conform.nvim'),

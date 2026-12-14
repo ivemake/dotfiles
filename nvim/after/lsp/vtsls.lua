@@ -1,18 +1,25 @@
-local vue_plugin = {
-  name = '@vue/typescript-plugin',
-  location = os.getenv('VUE_TS_PLUGIN_PATH'),
-  languages = { 'vue' },
-  configNamespace = 'typescript',
+local config = {
+  filetypes = { 'typescript', 'javascript', 'javascriptreact', 'typescriptreact' },
 }
-return {
-  settings = {
+
+local path = vim.env.VUE_TS_PLUGIN_PATH
+local stat = path and path ~= '' and vim.uv.fs_stat(path)
+if stat and stat.type == 'directory' then
+  table.insert(config.filetypes, 'vue')
+  config.settings = {
     vtsls = {
       tsserver = {
         globalPlugins = {
-          vue_plugin,
+          {
+            name = '@vue/typescript-plugin',
+            location = path,
+            languages = { 'vue' },
+            configNamespace = 'typescript',
+          },
         },
       },
     },
-  },
-  filetypes = { 'typescript', 'javascript', 'javascriptreact', 'typescriptreact', 'vue' },
-}
+  }
+end
+
+return config
