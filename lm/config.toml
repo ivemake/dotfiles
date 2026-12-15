@@ -1,1 +1,4 @@
 model = "codex/gpt-6.2-sol"
+
+[sandbox]
+dns_nameservers = ["127.0.0.1:5353"]
